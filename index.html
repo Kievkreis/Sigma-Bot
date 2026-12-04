@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sigma Robot Playground</title>
+<meta name="description" content="Meet the Sigma robot: a brick-built 3D mascot from Sigma Software Design. Spin it around and pick what it does next.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FFD3E8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sigma Software Design">
+<meta property="og:title" content="Sigma Robot Playground">
+<meta property="og:description" content="Meet the Sigma robot: a brick-built 3D mascot from Sigma Software Design. Spin it around and pick what it does next.">
+<meta property="og:image" content="https://sigma-bot.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pink and white brick-built Sigma robot next to the words Say hi to the Sigma robot">
+<meta property="og:url" content="https://sigma-bot.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sigma-bot.vercel.app/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one-screen hero. Copy left, robot stage centre, pose rail right, rotation dock under the stage. Single light theme by choice. */
+:root{
+  --paper:#F4F3F3; --card:#FFFFFF; --ink:#121212; --ink-2:#757272; --line:rgba(18,18,18,.12);
+  --pink:#FF559F; --pink-soft:#FFD3E8;
+  --display:"Roboto",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Roboto Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--display);font-size:16px;line-height:1.4;letter-spacing:-.02em;-webkit-font-smoothing:antialiased}
+button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{min-height:100%;display:grid;grid-template-rows:auto 1fr;padding:12px;gap:12px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 12px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:44px;height:44px;flex:none}
+.brand b{display:block;font-weight:400;font-size:11px;line-height:1.1}
+.brand span{display:block;font-size:19px;line-height:1.05;font-weight:500}
+.chip{font-family:var(--mono);font-size:12px;letter-spacing:0;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--card);white-space:nowrap}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--pink);display:block}
+</style>
+<div class="app">
+<header class="top">
+  <div class="brand" aria-label="Sigma Software Design">
+    <svg viewBox="0 0 44 44" fill="none" stroke="#121212" stroke-width="2.2" aria-hidden="true"><ellipse cx="22" cy="22" rx="19" ry="6.2"/><ellipse cx="22" cy="22" rx="6.2" ry="19"/><path d="M17.6 26.4 26.4 17.6"/></svg>
+    <div><b>Sigma Software</b><span>Design</span></div>
+  </div>
+  <span class="chip"><i></i>Robot playground · prototype</span>
+</header>
+
+<style>
+.hero{position:relative;background:var(--card);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:minmax(260px,360px) 1fr minmax(220px,280px);min-height:560px}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(18,18,18,.13) 1px,transparent 1.4px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 50% 55%,#000 30%,transparent 78%);mask-image:radial-gradient(ellipse 60% 70% at 50% 55%,#000 30%,transparent 78%);pointer-events:none}
+.orbit{position:absolute;left:50%;top:50%;width:min(74vh,56%);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;opacity:.9;animation:spin 80s linear infinite}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.copy{position:relative;z-index:2;padding:40px 0 40px 40px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;pointer-events:none}
+.copy>*{pointer-events:auto}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:0;color:var(--ink-2);text-transform:uppercase}
+h1{font-weight:400;font-size:clamp(44px,5.4vw,86px);line-height:.9;letter-spacing:-.045em;margin:14px 0 18px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--pink)}
+.lede{color:var(--ink-2);font-size:19px;line-height:1.38;max-width:30ch;margin:0}
+.hint{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink-2)}
+.hint kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:6px;padding:2px 7px;background:var(--paper);color:var(--ink)}
+</style>
+<main class="hero" id="hero">
+  <svg class="orbit" viewBox="0 0 400 400" fill="none" stroke="#FF559F" stroke-width=".8" aria-hidden="true"><ellipse cx="200" cy="200" rx="196" ry="64"/><ellipse cx="200" cy="200" rx="64" ry="196"/></svg>
+
+  <section class="copy">
+    <div>
+      <div class="eyebrow">Sigma Labs · 3D mascot</div>
+      <h1>Say hi to the <em>Sigma</em> robot.</h1>
+      <p class="lede">Built brick by brick, like everything we design. Spin it around, then pick what it does next.</p>
+    </div>
+    <div class="hint"><span>Drag the robot, or use</span><kbd>←</kbd><kbd>→</kbd></div>
+  </section>
+
+<style>
+.stage{position:relative;min-height:420px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage.drag{cursor:grabbing}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.status{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:13px;letter-spacing:0;color:var(--ink-2);text-align:center;padding:24px;pointer-events:none}
+.status[hidden]{display:none}
+.angle{position:absolute;left:50%;top:22px;transform:translateX(-50%);font-family:var(--mono);font-size:12px;letter-spacing:0;font-variant-numeric:tabular-nums;background:var(--ink);color:#fff;border-radius:999px;padding:6px 12px;pointer-events:none}
+</style>
+  <section class="stage" id="stage" aria-label="3D robot. Drag left or right to rotate.">
+    <canvas id="gl"></canvas>
+    <div class="status" id="status">Loading robot…</div>
+    <div class="angle" id="angle">000°</div>
+  </section>
+
+<style>
+.rail{position:relative;z-index:2;padding:40px 40px 40px 0;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.rail h2{font-weight:400;font-size:14px;margin:0 0 2px;color:var(--ink-2);font-family:var(--mono);letter-spacing:0;text-transform:uppercase;font-size:12px}
+.poses{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.pose{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:18px;transition:transform .2s,border-color .2s,background .2s}
+.pose .n{font-family:var(--mono);font-size:11px;letter-spacing:0;color:var(--ink-2);width:20px}
+.pose .t{flex:1}
+.pose .s{font-family:var(--mono);font-size:10px;letter-spacing:.02em;text-transform:uppercase;border-radius:999px;padding:3px 8px;background:var(--paper);color:var(--ink-2)}
+.pose:not([disabled]):hover{transform:translateX(-4px);border-color:var(--ink)}
+.pose[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pose[aria-pressed="true"] .n{color:rgba(255,255,255,.6)}
+.pose[aria-pressed="true"] .s{background:var(--pink);color:#fff}
+.pose[disabled]{cursor:not-allowed;color:var(--ink-2);background:transparent;border-style:dashed}
+.note{font-size:13px;color:var(--ink-2);margin:4px 0 0;line-height:1.4}
+</style>
+  <aside class="rail">
+    <h2>Poses</h2>
+    <ul class="poses" id="poses"></ul>
+    <p class="note">Four moves are waiting for their animation files. They switch on as each one is added.</p>
+  </aside>
+
+<style>
+.dock{position:absolute;z-index:3;left:50%;bottom:24px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:8px;max-width:calc(100% - 32px)}
+.rb{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none;transition:background .2s,transform .15s}
+.rb:hover{background:var(--pink)}.rb:active{transform:scale(.94)}
+.rb svg{width:20px;height:20px}
+.views{display:flex;gap:2px;background:var(--paper);border-radius:999px;padding:3px}
+.views button{border:0;background:transparent;border-radius:999px;padding:8px 12px;font-size:14px;color:var(--ink-2);transition:background .2s,color .2s}
+.views button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(18,18,18,.12)}
+.slider{width:150px;accent-color:var(--pink);margin:0 6px}
+.auto{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 14px;font-size:14px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.auto i{width:8px;height:8px;border-radius:50%;background:var(--line);display:block;transition:background .2s}
+.auto[aria-pressed="true"] i{background:var(--pink)}
+@media (max-width:1080px){
+  .hero{grid-template-columns:1fr;grid-template-rows:auto minmax(380px,52vh) auto}
+  .copy{padding:28px 24px 0}.rail{padding:0 24px 28px}
+  .poses{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .dock{position:static;transform:none;margin:0 16px 16px;flex-wrap:wrap;justify-content:center;border-radius:24px;grid-row:3}
+  .rail{grid-row:4}.hero{grid-template-rows:auto minmax(380px,52vh) auto auto}
+  .orbit{top:42%}
+}
+@media (max-width:520px){.slider{width:100%;order:9}.lede{font-size:17px}}
+</style>
+  <div class="dock" role="group" aria-label="Rotation controls">
+    <button class="rb" id="left" aria-label="Rotate left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <div class="views" id="views">
+      <button data-a="0" aria-pressed="true">Front</button><button data-a="90">Left</button><button data-a="180">Back</button><button data-a="270">Right</button>
+    </div>
+    <input class="slider" id="slider" type="range" min="0" max="359" value="0" aria-label="Rotation angle">
+    <button class="auto" id="auto" aria-pressed="false"><i></i>Auto-rotate</button>
+    <button class="rb" id="right" aria-label="Rotate right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script>
+(function(){
+  // ---- Poses. To add a real one later: export the animation into robot.glb (or a separate .glb) and set clip to its name.
+  var POSES=[
+    {id:'idle',label:'Idle',ready:true},
+    {id:'spin',label:'Spin',ready:true},
+    {id:'wave',label:'Wave',ready:false,clip:null},
+    {id:'dance',label:'Dance',ready:false,clip:null},
+    {id:'sing',label:'Sing',ready:false,clip:null},
+    {id:'jump',label:'Jump',ready:false,clip:null}
+  ];
+  var MODEL_URL='robot.glb';
+  var FRONT=-Math.PI/2; // model's own front faces +X; turn it to the camera
+
+  var $=function(id){return document.getElementById(id)};
+  var stage=$('stage'),canvas=$('gl'),statusEl=$('status'),angleEl=$('angle'),slider=$('slider');
+  var pose='idle',yaw=0,target=0,vel=0,auto=false,dragging=false,spinT=-1;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // pose buttons
+  var list=$('poses');
+  POSES.forEach(function(p,i){
+    var li=document.createElement('li'),b=document.createElement('button');
+    b.className='pose';b.type='button';b.id='pose-'+p.id;
+    b.innerHTML='<span class="n">'+('0'+(i+1)).slice(-2)+'</span><span class="t">'+p.label+'</span><span class="s">'+(p.ready?'Ready':'Soon')+'</span>';
+    if(p.ready){b.setAttribute('aria-pressed',p.id===pose?'true':'false');b.addEventListener('click',function(){setPose(p.id)});}
+    else{b.disabled=true;b.title=p.label+' is waiting for its animation file';}
+    li.appendChild(b);list.appendChild(li);
+  });
+  function setPose(id){pose=id;POSES.forEach(function(p){if(p.ready)$('pose-'+p.id).setAttribute('aria-pressed',p.id===id?'true':'false')});
+    $('pose-'+id).querySelector('.s').textContent='Playing';POSES.forEach(function(p){if(p.ready&&p.id!==id)$('pose-'+p.id).querySelector('.s').textContent='Ready'});
+    if(id==='spin'){spinT=0;setAuto(false);} }
+  $('pose-idle').querySelector('.s').textContent='Playing';
+
+  if(!window.THREE||!THREE.GLTFLoader){statusEl.textContent='The 3D library did not load. Check your connection and reload.';return;}
+  var renderer;
+  try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});}
+  catch(e){statusEl.textContent='This browser cannot show 3D here (WebGL is off).';return;}
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  var scene=new THREE.Scene();
+  var camera=new THREE.PerspectiveCamera(28,1,.1,50);camera.position.set(0,1.25,6.4);camera.lookAt(0,1.02,0);
+  if(THREE.RoomEnvironment){var pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new THREE.RoomEnvironment(),.04).texture;}
+  scene.add(new THREE.HemisphereLight(0xffffff,0xffd3e8,.35));
+  var key=new THREE.DirectionalLight(0xffffff,1.1);key.position.set(2.5,5,4);key.castShadow=true;key.shadow.mapSize.set(1024,1024);
+  key.shadow.camera.left=-2;key.shadow.camera.right=2;key.shadow.camera.top=3;key.shadow.camera.bottom=-1;key.shadow.radius=6;key.shadow.bias=-.0005;scene.add(key);
+  var rim=new THREE.DirectionalLight(0xff9ac6,.6);rim.position.set(-3,2,-3);scene.add(rim);
+
+  // brick platform
+  var plat=new THREE.Group();scene.add(plat);
+  var white=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.45}),pinkM=new THREE.MeshStandardMaterial({color:0xff559f,roughness:.4});
+  var base=new THREE.Mesh(new THREE.CylinderGeometry(1.25,1.25,.14,72),white);base.position.y=-.07;base.receiveShadow=true;plat.add(base);
+  var ring=new THREE.Mesh(new THREE.CylinderGeometry(1.32,1.32,.06,72),pinkM);ring.position.y=-.14;plat.add(ring);
+  for(var s=0;s<12;s++){var st=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.05,24),s%3?white:pinkM);var a=s/12*Math.PI*2;st.position.set(Math.cos(a)*1.08,.025,Math.sin(a)*1.08);st.castShadow=true;plat.add(st);}
+  var floor=new THREE.Mesh(new THREE.PlaneGeometry(12,12),new THREE.ShadowMaterial({opacity:.12}));floor.rotation.x=-Math.PI/2;floor.position.y=-.17;floor.receiveShadow=true;scene.add(floor);
+
+  var pivot=new THREE.Group();scene.add(pivot);var robot=null;
+  function fail(){statusEl.textContent='The robot model could not be loaded. Reload the page to try again.';}
+  function onModel(g){
+    robot=g.scene;var box=new THREE.Box3().setFromObject(robot),size=box.getSize(new THREE.Vector3()),c=box.getCenter(new THREE.Vector3());
+    var k=2/size.y;robot.scale.setScalar(k);robot.position.set(-c.x*k,-box.min.y*k,-c.z*k);
+    robot.traverse(function(o){if(o.isMesh){o.castShadow=true;if(o.material&&o.material.map)o.material.map.anisotropy=renderer.capabilities.getMaxAnisotropy();}});
+    var holder=new THREE.Group();holder.rotation.y=FRONT;holder.add(robot);pivot.add(holder);
+    statusEl.hidden=true;window.__robotReady=true;
+  }
+  new THREE.GLTFLoader().load(MODEL_URL,onModel,function(e){if(e.lengthComputable)statusEl.textContent='Loading robot… '+Math.round(e.loaded/e.total*100)+'%';},fail);
+
+  function resize(){var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;
+    camera.position.z=camera.aspect<.8?6.4/Math.max(camera.aspect/.8,.55):6.4;camera.updateProjectionMatrix();}
+  if(window.ResizeObserver)new ResizeObserver(resize).observe(stage);window.addEventListener('resize',resize);resize();
+
+  // rotation input
+  var lastX=0;
+  stage.addEventListener('pointerdown',function(e){dragging=true;lastX=e.clientX;vel=0;stage.classList.add('drag');try{stage.setPointerCapture(e.pointerId)}catch(_){ }setAuto(false);spinT=-1;});
+  stage.addEventListener('pointermove',function(e){if(!dragging)return;var dx=e.clientX-lastX;lastX=e.clientX;vel=dx*.008;target+=vel;yaw=target;});
+  function up(){dragging=false;stage.classList.remove('drag');}
+  stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+  function nudge(d){setAuto(false);spinT=-1;vel=0;target=Math.round((target+d)/(Math.PI/4))*(Math.PI/4);}
+  $('left').addEventListener('click',function(){nudge(-Math.PI/4)});$('right').addEventListener('click',function(){nudge(Math.PI/4)});
+  window.addEventListener('keydown',function(e){if(e.target&&e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft'){nudge(-Math.PI/4);e.preventDefault();}if(e.key==='ArrowRight'){nudge(Math.PI/4);e.preventDefault();}});
+  function deg(){var d=Math.round(-yaw*180/Math.PI)%360;return d<0?d+360:d;}
+  function goTo(d){setAuto(false);spinT=-1;vel=0;var cur=-target*180/Math.PI,diff=((d-cur)%360+540)%360-180;target-=diff*Math.PI/180;}
+  $('views').addEventListener('click',function(e){var b=e.target.closest('button');if(b)goTo(+b.dataset.a);});
+  slider.addEventListener('input',function(){goTo(+slider.value);yaw=target;});
+  function setAuto(v){auto=v;$('auto').setAttribute('aria-pressed',v?'true':'false');}
+  $('auto').addEventListener('click',function(){spinT=-1;setAuto(!auto);});
+
+  var clock=new THREE.Clock(),shown=-1;
+  function frame(){
+    var dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+    if(spinT>=0){spinT+=dt/1.6;var p=Math.min(spinT,1),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;yaw=target-e*Math.PI*2;if(p>=1){target-=Math.PI*2;yaw=target;spinT=-1;setPose('idle');}}
+    else if(auto){target-=dt*.6;yaw=target;}
+    else if(!dragging){if(Math.abs(vel)>.0005){target+=vel;vel*=.93;yaw=target;}else{yaw+=(target-yaw)*Math.min(1,dt*9);}}
+    pivot.rotation.y=yaw;plat.rotation.y=yaw;
+    if(!reduce){pivot.position.y=Math.sin(t*1.6)*.025+(spinT>=0?Math.sin(Math.min(spinT,1)*Math.PI)*.22:0);pivot.rotation.z=Math.sin(t*.9)*.012;}
+    var d=deg();if(d!==shown){shown=d;angleEl.textContent=('00'+d).slice(-3)+'°';if(document.activeElement!==slider)slider.value=d;
+      var near=[0,90,180,270].filter(function(a){return Math.abs(((d-a)%360+540)%360-180)<8})[0];
+      [].forEach.call($('views').children,function(b){b.setAttribute('aria-pressed',(+b.dataset.a===near)?'true':'false')});}
+    renderer.render(scene,camera);requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+</body>
+</html>
